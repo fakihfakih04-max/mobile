@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIF Mobile & Computer</title>
+<style>
+:root{--navy:#071426;--blue:#148bf0;--cyan:#19b9f5;--bg:#f3f6fa;--card:#fff;--text:#10213d;--muted:#728197;--border:#e3e9f0;--green:#16a66a;--orange:#ee9a27;--red:#e05261}
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}.hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#04101f,#0b2748)}
+.login-card{width:410px;max-width:92vw;background:#fff;border-radius:22px;padding:36px;box-shadow:0 25px 70px #0006}.mark{font-size:48px;font-weight:900;font-style:italic;color:#087fea}.login-card h1{margin:5px 0}.login-card p{color:var(--muted)}label{font-size:12px;font-weight:700;display:block;margin:13px 0 6px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:9px;outline:0;background:#fff}.btn{border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(90deg,#087ff0,#16b5f1);color:#fff}.light{background:#edf3f9;color:#20496e}.danger{background:#fff0f1;color:#c53b49}
+.app{display:flex;min-height:100vh}.side{width:255px;position:fixed;left:0;top:0;bottom:0;background:linear-gradient(180deg,#061324,#0a1d35);color:#d7e5f6;padding:18px 13px;overflow:auto;z-index:10}.brand{padding:5px 12px 20px;border-bottom:1px solid #fff1}.brand b{font-size:32px;font-style:italic;background:linear-gradient(90deg,#fff,#2ac7ff);color:transparent;background-clip:text}.brand small{display:block;color:#8da4c0;margin-top:3px}.nav{margin-top:12px}.nav button{width:100%;border:0;background:transparent;color:#aebfd3;text-align:left;padding:10px 12px;border-radius:9px;margin:2px 0;cursor:pointer}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#087ff0,#12a6e9);color:#fff}.nav span{margin-left:9px}.side-foot{font-size:10px;color:#6f87a3;padding:20px 12px}
+.main{margin-left:255px;width:calc(100% - 255px)}.top{height:70px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 25px;gap:14px;position:sticky;top:0;z-index:5}.hamb{display:none}.search{flex:1;max-width:600px;background:#f5f8fc;border:1px solid #edf1f5;border-radius:10px;padding:10px 13px}.search input{border:0;background:transparent;padding:0}.user{margin-left:auto;display:flex;align-items:center;gap:9px}.avatar{width:36px;height:36px;border-radius:50%;background:#0b294a;color:#fff;display:grid;place-items:center;font-weight:800}.user small{display:block;color:#8995a7;font-size:10px}
+.content{padding:25px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.head h1{margin:0;font-size:25px}.head p{margin:4px 0;color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:17px;box-shadow:0 5px 18px #1231}.stat{display:flex;justify-content:space-between}.stat h2{margin:7px 0 3px;font-size:25px}.stat small{color:var(--muted);font-weight:600}.icon{width:44px;height:44px;border-radius:11px;background:#e8f4ff;color:#087ff0;display:grid;place-items:center;font-size:20px}.green{color:var(--green)}.orange{color:var(--orange)}.red{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.title b{font-size:14px}.muted{color:var(--muted);font-size:11px}.bars{height:190px;display:flex;align-items:end;gap:12px;padding:5px;border-bottom:1px solid var(--border)}.bar{flex:1;background:linear-gradient(#149cf4,#0874d6);border-radius:7px 7px 0 0;min-width:20px}.bar i{display:block;text-align:center;font-size:9px;color:#8290a3;margin-top:calc(100% + 7px);font-style:normal}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}.quick button{padding:14px 7px;border:1px solid var(--border);background:#fff;border-radius:10px;cursor:pointer;font-weight:700;color:#294a6d}.quick button:hover{border-color:#75bdf7}
+table{width:100%;border-collapse:collapse}th,td{padding:11px 8px;border-bottom:1px solid var(--border);text-align:left;font-size:12px}th{color:#78869a;font-size:10px}.badge{padding:4px 8px;border-radius:20px;font-size:9px;font-weight:800}.paid{background:#e5f8ef;color:#13875a}.pending{background:#fff2df;color:#b76b0c}.progress{background:#e8f3ff;color:#0875db}
+.module{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select{max-width:240px}.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.form-actions{margin-top:15px;display:flex;gap:8px}.empty{padding:45px;text-align:center;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpi{padding:16px;border:1px solid var(--border);border-radius:11px}.kpi b{font-size:22px;display:block;margin-top:5px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.quick{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.side{transform:translateX(-100%);transition:.2s}.side.open{transform:translateX(0)}.main{margin-left:0;width:100%}.hamb{display:block}.top{padding:0 12px}.search{display:none}.content{padding:15px}.stats{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.user>div:last-child{display:none}}
+</style>
+<style>
+.catalog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.catalog-card{background:#fff;border:1px solid #e0e7ef;border-radius:14px;padding:12px;box-shadow:0 6px 22px #1231}
+.catalog-card img{width:100%;height:155px;object-fit:contain;background:#f5f8fc;border-radius:10px}
+.catalog-card h3{font-size:14px;margin:10px 0 4px}
+.catalog-card .code{font-size:10px;color:#7b899b}
+.catalog-price{font-size:19px;font-weight:900;color:#087ff0;margin-top:7px}
+.catalog-actions{display:flex;gap:6px;margin-top:10px}
+.catalog-actions .btn{flex:1}
+.stock-table-wrap{overflow:auto}
+.category-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.category-pills button{border:1px solid #dbe5ef;background:#fff;color:#294a6d;border-radius:20px;padding:8px 13px;font-weight:700;cursor:pointer}
+.category-pills button.active{background:#128cf0;color:#fff;border-color:#128cf0}
+@media(max-width:1100px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:800px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.catalog-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+.photo-picker{display:flex;gap:12px;align-items:center;border:1px dashed #b9c9dc;padding:12px;border-radius:11px;background:#f8fbff}
+.photo-preview{width:72px;height:72px;border-radius:11px;object-fit:cover;border:1px solid #dce6f0;background:#edf3f9;display:grid;place-items:center;color:#8292a7;font-size:11px;text-align:center}
+.price-window{font-family:Segoe UI,Arial,sans-serif;background:#f3f6fa;color:#10213d;margin:0;padding:0}
+.price-window .pw-head{background:linear-gradient(135deg,#061324,#0c2b4e);color:#fff;padding:20px 26px;display:flex;align-items:center;justify-content:space-between}
+.price-window .pw-brand{font-size:27px;font-weight:900;font-style:italic}
+.price-window .pw-brand span{font-size:13px;font-weight:500;font-style:normal;color:#a9c4df;display:block;margin-top:2px}
+.price-window .pw-body{padding:24px;max-width:1200px;margin:auto}
+.price-window .pw-search{background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:16px;box-shadow:0 8px 30px #1231}
+.price-window .pw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+.price-window .pw-card{background:#fff;border:1px solid #e0e7ef;border-radius:14px;padding:14px;box-shadow:0 6px 22px #1231}
+.price-window .pw-img{width:100%;height:160px;object-fit:contain;border-radius:10px;background:#f5f8fc}
+.price-window .pw-price{font-size:22px;font-weight:900;margin-top:7px;color:#087ff0}
+.price-window .pw-meta{font-size:11px;color:#718198;margin-top:4px}
+.price-window input,.price-window select{padding:12px;border:1px solid #dce5ef;border-radius:9px}
+.price-window .pw-row{display:flex;gap:9px;flex-wrap:wrap}
+.price-window .pw-btn{border:0;border-radius:9px;padding:12px 16px;font-weight:800;cursor:pointer;background:#128cf0;color:#fff}
+@media(max-width:900px){.price-window .pw-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.price-window .pw-grid{grid-template-columns:1fr}}
+</style><style>
+.item-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#edf3f9;border:1px solid #e1e8f0}
+.price-check{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
+.price-result{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.price-box{border:1px solid var(--border);border-radius:10px;padding:12px;background:#f9fbfd}
+.price-box b{display:block;font-size:18px;margin-top:5px}
+.actions{display:flex;gap:5px}
+@media(max-width:800px){.price-check{grid-template-columns:1fr}.price-result{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>
+.modal-back{position:fixed;inset:0;background:rgba(10,20,35,.48);display:grid;place-items:center;z-index:9999;padding:20px}.modal-box{background:#fff;border-radius:18px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.25)}.price-big{font-size:32px;font-weight:800;margin:8px 0}.money-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.money{padding:6px 10px;border-radius:9px;background:#eef6ff}.switch{display:flex;gap:8px;align-items:center}.invoice-preview{background:#fff;border:1px solid #ddd;padding:22px;max-width:760px;margin:0 auto}.invoice-actions{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}@media print{body>*{display:none!important}#printArea{display:block!important}}</style>
+</head>
+<body>
+<div id="login" class="login">
+<div class="login-card"><div class="mark">SIF</div><h1>Mobile & Computer</h1><p>Sales • Repair • Accessories • Services</p>
+<label>Username</label><input id="u" value="admin"><label>Password</label><input id="p" type="password" value="admin">
+<button class="btn primary" style="width:100%;margin-top:18px" onclick="login()">Sign In</button><p id="err"></p></div></div>
+
+<div id="app" class="app hidden">
+<aside class="side" id="side"><div class="brand"><b>SIF</b><small>Mobile & Computer</small></div>
+<div class="nav" id="nav">
+<button class="active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+<button data-page="pos">▣ <span>POS</span></button><button data-page="products">◈ <span>Products</span></button>
+<button data-page="mobile">▯ <span>Mobile Phones</span></button><button data-page="computers">▱ <span>Computers & Laptops</span></button>
+<button data-page="accessories">◌ <span>Accessories</span></button><button data-page="repairs">⚒ <span>Repair Center</span></button>
+<button data-page="customers">♙ <span>Customers</span></button><button data-page="suppliers">▤ <span>Suppliers</span></button>
+<button data-page="purchases">↙ <span>Purchases</span></button><button data-page="sales">↗ <span>Sales</span></button>
+<button data-page="expenses">◈ <span>Expenses</span></button><button data-page="stock">▦ <span>Stock Management</span></button>
+<button data-page="reports">▥ <span>Reports</span></button><button data-page="users">♙ <span>Users & Permissions</span></button>
+<button data-page="settings">⚙ <span>Settings</span></button><button data-page="topups">📲 <span>Top-Up Services</span></button></div>
+<div class="side-foot">SIF Mobile & Computer<br>Professional Web Management</div></aside>
+<main class="main"><header class="top"><button class="btn light hamb" onclick="side.classList.toggle('open')">☰</button><div class="search">⌕ <input placeholder="Search product, IMEI, customer..."></div><div class="user"><div class="avatar">A</div><div><b>Admin</b><small>Administrator</small></div><button class="btn light" onclick="logout()">Logout</button></div></header>
+<section class="content" id="content"></section></main></div>
+
+<script>
+const $=id=>document.getElementById(id), API="/api";
+const contentEl=document.getElementById("content");
+let demo=true, productsData=[], customersData=[];
+async function login(){
+  err.textContent="Signing in...";
+  const username=u.value.trim(), password=p.value;
+
+  // Real backend authentication when the server is available.
+  try{
+    const r=await fetch("/api/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username,password})
+    });
+    const d=await r.json().catch(()=>({}));
+    if(r.ok){
+      sessionStorage.setItem("sifUser",JSON.stringify(d.user));
+      openSIF();
+      return;
+    }
+    if(r.status===401){
+      err.textContent=d.detail||"Invalid username or password.";
+      return;
+    }
+  }catch(e){
+    // Server unavailable: continue with local admin demo so the UI is not blocked.
+  }
+
+  // Local login for testing/offline UI.
+  if(username==="admin" && password==="admin"){
+    sessionStorage.setItem("sifUser",JSON.stringify({username:"admin",role:"admin",offline:true}));
+    openSIF();
+  }else{
+    err.textContent="Invalid username or password.";
+  }
+}
+
+function openSIF(){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  if(typeof dashboard==="function") dashboard();
+}
+function logout(){location.reload()}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");page(b.dataset.page);side.classList.remove("open")});
+function page(p){({dashboard,products:liveProductsPage,pos:livePOSPage,mobile:()=>catalogPage('Mobile Phones','Mobile Phones','Phones with photo, price, barcode and stock.'),computers:()=>catalogPage('Computers','Computers & Laptops','Laptops and computers with photo, price, barcode and stock.'),accessories:()=>catalogPage('Accessories','Accessories','Accessories with photo, price, barcode and stock.'),repairs,customers,suppliers,purchases,sales,expenses,stock:stockLivePage,reports,users,settings,topups}[p]||dashboard)()}
+function head(t,s,btn=""){return `<div class="head"><div><h1>${t}</h1><p>${s}</p></div>${btn}</div>`}
+function dashboard(){contentEl.innerHTML=head("Dashboard","Welcome back, Admin. Your business at a glance.",`<button class="btn primary" onclick="page('pos')">＋ New Sale</button>`)+`
+<div class="stats">${stat("Total Sales","$ 2,450","↑ 12%","▣")}${stat("Purchases","$ 1,320","↑ 8%","↙")}${stat("Customers","436","↑ 5%","♙")}${stat("Products","1,254","↑ 3%","◈")}</div>
+<div class="grid2"><div class="card"><div class="title"><b>Sales — Last 7 Days</b><span class="muted">This Week</span></div><div class="bars">${[42,61,49,70,64,88,67].map((x,i)=>`<div class="bar" style="height:${x}%"><i>${["14","15","16","17","18","19","20"][i]}</i></div>`).join("")}</div></div>
+<div class="card"><div class="title"><b>Top Selling Products</b><span class="muted">View All</span></div><table><tr><th>#</th><th>Product</th><th>Qty</th></tr><tr><td>1</td><td>iPhone 15 Pro 256GB</td><td>12</td></tr><tr><td>2</td><td>Samsung S24 Ultra</td><td>8</td></tr><tr><td>3</td><td>MacBook Air M2</td><td>6</td></tr><tr><td>4</td><td>AirPods Pro 2</td><td>15</td></tr><tr><td>5</td><td>USB-C Cable</td><td>25</td></tr></table></div></div>
+<div class="quick"><button onclick="page('pos')">🛒<br>New Sale</button><button onclick="openAddProduct()">＋<br>Add Product</button><button onclick="page('repairs')">⚒<br>New Repair</button><button onclick="page('purchases')">▣<br>New Purchase</button><button onclick="page('customers')">♙<br>Add Customer</button></div>
+<div class="grid2"><div class="card"><div class="title"><b>Recent Sales</b></div><table><tr><th>Invoice</th><th>Customer</th><th>Total</th><th>Status</th></tr><tr><td>INV-00125</td><td>Ali Ahmad</td><td>$850</td><td><span class="badge paid">Paid</span></td></tr><tr><td>INV-00124</td><td>Rana Fawaz</td><td>$320</td><td><span class="badge paid">Paid</span></td></tr><tr><td>INV-00123</td><td>Walk-in</td><td>$120</td><td><span class="badge pending">Pending</span></td></tr></table></div>
+<div class="card"><div class="title"><b>Repair Status</b></div><p>🔵 In Progress <b style="float:right">12</b></p><p>🟢 Ready <b style="float:right">8</b></p><p>🟠 Waiting Parts <b style="float:right">4</b></p><p>⚪ Delivered <b style="float:right">4</b></p></div></div>`}
+function stat(t,v,tr,i){return `<div class="card stat"><div><small>${t}</small><h2>${v}</h2><span class="green">${tr}</span></div><div class="icon">${i}</div></div>`}
+function products(){modulePage("Products","Products, barcode, stock, cost and selling price.",`<button class="btn primary" onclick="showForm('product')">＋ Add Product</button>`,productTable())}
+function productTable(){return `<div class="toolbar"><input placeholder="Search product / SKU / barcode"><select><option>All Categories</option><option>Mobile Phones</option><option>Computers</option><option>Accessories</option></select><button class="btn light">Filter</button></div><table><tr><th>SKU</th><th>Product</th><th>Category</th><th>Barcode</th><th>Cost</th><th>Price</th><th>Qty</th><th>Status</th></tr>
+<tr><td>IPH15P256</td><td>iPhone 15 Pro 256GB</td><td>Mobile</td><td>123456789</td><td>$900</td><td>$1,100</td><td>7</td><td><span class="badge paid">In Stock</span></td></tr>
+<tr><td>S24U256</td><td>Samsung S24 Ultra</td><td>Mobile</td><td>223456789</td><td>$760</td><td>$950</td><td>4</td><td><span class="badge paid">In Stock</span></td></tr>
+<tr><td>USBC01</td><td>USB-C Cable</td><td>Accessories</td><td>323456789</td><td>$7</td><td>$15</td><td>25</td><td><span class="badge paid">In Stock</span></td></tr></table>`}
+function showForm(type){contentEl.insertAdjacentHTML("beforeend",`<div class="card" id="modal" style="margin-top:15px"><div class="title"><b>${type==="product"?"Add Product":"New Record"}</b><button class="btn light" onclick="modal.remove()">Close</button></div><div class="form-grid"><div><label>Name</label><input placeholder="Product name"></div><div><label>SKU</label><input placeholder="SKU"></div><div><label>Barcode</label><input placeholder="Barcode"></div><div><label>Cost</label><input type="number" placeholder="0.00"></div><div><label>Sale Price</label><input type="number" placeholder="0.00"></div><div><label>Quantity</label><input type="number" placeholder="0"></div></div><div class="form-actions"><button class="btn primary" onclick="alert('Record saved in demo mode')">Save</button></div></div>`)}
+function modulePage(t,s,action,body){contentEl.innerHTML=head(t,s,action)+`<div class="module">${body}</div>`}
+function pos(){modulePage("Point of Sale","Fast checkout with barcode, IMEI/Serial and customer accounts.",`<button class="btn light">Hold Sale</button>`, `<div class="grid2"><div class="card"><div class="toolbar"><input placeholder="Scan barcode or search product"><button class="btn primary">Scan</button></div><table><tr><th>Item</th><th>IMEI/Serial</th><th>Qty</th><th>Price</th><th>Total</th></tr><tr><td>iPhone 15 Pro 256GB</td><td>IMEI required</td><td>1</td><td>$1,100</td><td>$1,100</td></tr></table></div><div class="card"><h3>Checkout</h3><p>Subtotal <b style="float:right">$1,100</b></p><p>Discount <b style="float:right">$0</b></p><hr><h2>Total <b style="float:right">$1,100</b></h2><button class="btn primary" style="width:100%">Cash Payment</button></div></div>`)}
+function mobile(){modulePage("Mobile Phones","IMEI 1 / IMEI 2, serial, storage, color and warranty.",`<button class="btn primary">＋ Add Phone</button>`,`<table><tr><th>Device</th><th>IMEI 1</th><th>IMEI 2</th><th>Serial</th><th>Color</th><th>Status</th></tr><tr><td>iPhone 15 Pro 256GB</td><td>352099...</td><td>352100...</td><td>F2L...</td><td>Black</td><td><span class="badge paid">In Stock</span></td></tr></table>`)}
+function computers(){modulePage("Computers & Laptops","Serial number, specifications, warranty and device stock.",`<button class="btn primary">＋ Add Computer</button>`,`<table><tr><th>Device</th><th>Serial</th><th>CPU</th><th>RAM</th><th>SSD</th><th>Price</th></tr><tr><td>MacBook Air M2</td><td>FVFG...</td><td>Apple M2</td><td>16 GB</td><td>512 GB</td><td>$1,250</td></tr></table>`)}
+function accessories(){modulePage("Accessories","Barcode-based quantity inventory.",`<button class="btn primary">＋ Add Accessory</button>`,productTable())}
+function repairs(){modulePage("Repair Center","Track every repair from intake to delivery.",`<button class="btn primary">＋ New Repair</button>`,`<div class="kpis"><div class="kpi">In Progress<b>12</b></div><div class="kpi">Ready<b>8</b></div><div class="kpi">Waiting Parts<b>4</b></div></div><br><table><tr><th>Ticket</th><th>Customer</th><th>Device</th><th>Problem</th><th>Status</th><th>Cost</th></tr><tr><td>REP-00125</td><td>Ali Ahmad</td><td>iPhone 14 Pro</td><td>Screen</td><td><span class="badge progress">In Progress</span></td><td>$120</td></tr></table>`)}
+function customers(){modulePage("Customers","Customer accounts, balances and history.",`<button class="btn primary">＋ Add Customer</button>`,`<table><tr><th>Code</th><th>Customer</th><th>Phone</th><th>Balance</th><th>Action</th></tr><tr><td>CUS-0001</td><td>Ali Ahmad</td><td>70 123 456</td><td>$120</td><td><button class="btn light">View</button></td></tr><tr><td>CUS-0002</td><td>Walk-in</td><td>-</td><td>$0</td><td><button class="btn light">View</button></td></tr></table>`)}
+function suppliers(){modulePage("Suppliers","Supplier accounts and purchase history.",`<button class="btn primary">＋ Add Supplier</button>`,`<div class="empty">Supplier management is ready for database connection.</div>`)}
+function purchases(){modulePage("Purchases","Purchase invoices and stock receiving.",`<button class="btn primary">＋ New Purchase</button>`,`<div class="empty">Create purchase invoices, receive stock and update costs.</div>`)}
+function sales(){modulePage("Sales","Sales invoices, payments and customer accounts.",`<button class="btn primary" onclick="page('pos')">＋ New Sale</button>`,`<table><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Total</th><th>Payment</th></tr><tr><td>INV-00125</td><td>20-09-2026</td><td>Ali Ahmad</td><td>$850</td><td>Cash</td></tr></table>`)}
+function expenses(){modulePage("Expenses","Operating expenses and payment records.",`<button class="btn primary">＋ Add Expense</button>`,`<div class="empty">Expense tracking module.</div>`)}
+function stock(){modulePage("Stock Management","Real-time quantities, low-stock alerts and stock valuation.",`<button class="btn light">Stock Adjustment</button>`,`<div class="kpis"><div class="kpi">Stock Items<b>1,254</b></div><div class="kpi">Low Stock<b class="orange">18</b></div><div class="kpi">Stock Value<b>$185,420</b></div></div><br>${productTable()}`)}
+function reports(){modulePage("Reports","Business reports and printable summaries.",`<button class="btn primary">Export Report</button>`,`<div class="kpis"><div class="kpi">Today Sales<b>$1,245</b></div><div class="kpi">Gross Profit<b>$328</b></div><div class="kpi">Repairs Revenue<b>$560</b></div></div><div class="empty">Sales • Profit • Stock • Customers • Purchases • Repairs reports.</div>`)}
+function users(){modulePage("Users & Permissions","Control access by role.",`<button class="btn primary">＋ Add User</button>`,`<table><tr><th>User</th><th>Role</th><th>Status</th></tr><tr><td>admin</td><td>Administrator</td><td><span class="badge paid">Active</span></td></tr><tr><td>cashier</td><td>Cashier</td><td><span class="badge paid">Active</span></td></tr><tr><td>technician</td><td>Repair Technician</td><td><span class="badge paid">Active</span></td></tr></table>`)}
+function settings(){modulePage("Settings","Company, currency, invoice, tax and system settings.",`<button class="btn primary">Save Settings</button>`,`<div class="form-grid"><div><label>Company Name</label><input value="SIF Mobile & Computer"></div><div><label>Currency</label><select><option>USD</option><option>LBP</option></select></div><div><label>VAT %</label><input value="11"></div><div><label>Invoice Prefix</label><input value="INV-"></div><div><label>Phone</label><input placeholder="+961"></div><div><label>Address</label><input placeholder="Store address"></div></div>`)}
+
+/* Phase 4 live module helpers */
+let liveProducts=[];
+const API_BASE = (location.protocol === "file:") ? "http://127.0.0.1:8000" : "";
+async function apiJSON(url, options={}){
+  try{
+    const r=await fetch(API_BASE + url, options);
+    const d=await r.json().catch(()=>({detail:"Server returned an invalid response"}));
+    if(!r.ok) throw new Error(d.detail||("HTTP " + r.status));
+    return d;
+  }catch(e){
+    if(e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e.message||"")){
+      throw new Error("SIF server is not running. Close this page, run START_SIF.bat, then open http://127.0.0.1:8000/");
+    }
+    throw e;
+  }
+}
+async function refreshLiveProducts(){
+  try{
+    liveProducts=await apiJSON("/api/products");
+    renderLiveProductTable();
+    updatePOSProducts();
+  }catch(e){ liveProducts=[]; }
+}
+function renderLiveProductTable(){
+  const el=document.getElementById("liveProducts"); if(!el)return;
+  el.innerHTML=liveProducts.length?liveProducts.map(p=>`
+    <tr>
+      <td>${p.image_url?`<img class="item-thumb" src="${p.image_url}" onerror="this.src='';this.alt='No photo'">`:`<div class="item-thumb">Photo</div>`}</td>
+      <td>${p.sku}</td><td><b>${p.name}</b></td><td>${p.barcode||""}</td>
+      <td>$${Number(p.cost).toFixed(2)}</td><td>$${Number(p.sale_price).toFixed(2)}</td>
+      <td>$${Number(p.wholesale_price||0).toFixed(2)}</td><td>${p.quantity}</td>
+      <td><span class="badge ${p.quantity<=p.reorder_level?'pending':'paid'}">${p.quantity<=p.reorder_level?'Low':'OK'}</span></td>
+      <td><div class="actions"><button class="btn light" onclick="editProduct(${p.id})">Edit</button><button class="btn danger" onclick="deleteProduct(${p.id})">Delete</button></div></td>
+    </tr>`).join(""):`<tr><td colspan="10" class="empty">No products yet. Add your first product.</td></tr>`;
+}
+
+function previewProductPhoto(input, previewId, hiddenId){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){alert("Please select an image file.");input.value="";return}
+  const reader=new FileReader();
+  reader.onload=()=>{document.getElementById(hiddenId).value=reader.result;document.getElementById(previewId).src=reader.result};
+  reader.readAsDataURL(file);
+}
+
+async function saveLiveProduct(){
+  const body={
+    sku:document.getElementById("psku").value.trim(),
+    name:document.getElementById("pname").value.trim(),
+    barcode:document.getElementById("pbarcode").value.trim()||null,
+    category:document.getElementById("pcat").value,
+    product_type:document.getElementById("ptype").value,
+    cost:Number(document.getElementById("pcost").value||0),
+    sale_price:Number(document.getElementById("pprice").value||0),
+    quantity:Number(document.getElementById("pqty").value||0),
+    reorder_level:Number(document.getElementById("preorder").value||0),
+    imei_required:document.getElementById("pimei").checked,
+    serial_required:document.getElementById("pserial").checked,
+    warranty_months:Number(document.getElementById("pwarranty").value||0),
+    image_url:document.getElementById("pimage").value.trim()||null,
+    wholesale_price:Number(document.getElementById("pwholesale").value||0),
+    vip_price:Number(document.getElementById("pvip").value||0)
+  };
+  if(!body.sku||!body.name){alert("SKU and Product Name are required.");return;}
+  try{
+    await apiJSON("/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    alert("Product saved successfully.");
+    document.getElementById("productFormLive")?.remove();
+    await refreshLiveProducts();
+  }catch(e){alert(e.message)}
+}
+function openAddProduct(category="", productType=""){
+  try {
+    page("products");
+    openLiveProductForm(category, productType);
+  } catch(e) {
+    console.error(e);
+    alert("Unable to open Add Product: " + (e.message || e));
+  }
+}
+function openLiveProductForm(category="", productType=""){
+  if(document.getElementById("productFormLive")){ document.getElementById("productFormLive").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  contentEl.insertAdjacentHTML("beforeend",`
+  <div class="card" id="productFormLive" style="margin-top:15px">
+    <div class="title"><b>Add Product — Live Database</b><button class="btn light" onclick="document.getElementById('productFormLive')?.remove()">Close</button></div>
+    <div class="form-grid">
+      <div><label>SKU *</label><input id="psku" placeholder="IPH15P256"></div>
+      <div><label>Product Name *</label><input id="pname" placeholder="iPhone 15 Pro 256GB"></div>
+      <div><label>Barcode</label><input id="pbarcode" placeholder="Scan / type barcode"></div>
+      <div><label>Category</label><select id="pcat"><option>Mobile Phones</option><option>Computers</option><option>Accessories</option></select></div>
+      <div><label>Type</label><select id="ptype"><option value="mobile">Mobile</option><option value="computer">Computer</option><option value="accessory">Accessory</option></select></div>
+      <div><label>Cost</label><input id="pcost" type="number" step="0.01" value="0"></div>
+      <div><label>Sale Price</label><input id="pprice" type="number" step="0.01" value="0"></div>
+      <div><label>Wholesale Price</label><input id="pwholesale" type="number" step="0.01" value="0"></div>
+      <div><label>VIP Price</label><input id="pvip" type="number" step="0.01" value="0"></div>
+      <div><label>Item Photo</label><input id="pimageFile" type="file" accept="image/*" onchange="previewProductPhoto(this,'pimagePreview','pimage')"><input id="pimage" type="hidden"><img id="pimagePreview" style="display:none;max-width:90px;max-height:70px;margin-top:8px;border-radius:10px;border:1px solid #dbe4ee" alt="Photo preview"></div>
+      <div><label>Opening Quantity</label><input id="pqty" type="number" value="0"></div>
+      <div><label>Reorder Level</label><input id="preorder" type="number" value="2"></div>
+      <div><label>Warranty (months)</label><input id="pwarranty" type="number" value="0"></div>
+      <div><label><input id="pimei" type="checkbox" style="width:auto"> IMEI required</label></div>
+      <div><label><input id="pserial" type="checkbox" style="width:auto"> Serial required</label></div>
+    </div>
+    <div class="form-actions"><button class="btn primary" onclick="saveLiveProduct()">Save Product</button></div>
+  </div>`);
+  if(category){ const el=document.getElementById("pcat"); if(el) el.value=category; }
+  if(productType){ const el=document.getElementById("ptype"); if(el) el.value=productType; }
+  document.getElementById("productFormLive")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function liveProductsPage(){
+  modulePage("Products","Live database: products, photos, barcode, prices and quantity.",
+    `<button class="btn light" onclick="priceChecker()">⌕ Price Checker</button> <button class="btn primary" onclick="openLiveProductForm()">＋ Add Product</button>`,
+    `<div class="toolbar"><input id="liveSearch" placeholder="Search SKU / product / barcode" oninput="filterLiveProducts()"><button class="btn light" onclick="refreshLiveProducts()">Refresh</button></div>
+     <table><thead><tr><th>Photo</th><th>SKU</th><th>Product</th><th>Barcode</th><th>Cost</th><th>Retail</th><th>Wholesale</th><th>Qty</th><th>Status</th><th>Actions</th></tr></thead>
+     <tbody id="liveProducts"></tbody></table>`);
+  refreshLiveProducts();
+}
+function filterLiveProducts(){
+  const q=(document.getElementById("liveSearch")?.value||"").toLowerCase();
+  const el=document.getElementById("liveProducts"); if(!el)return;
+  const rows=liveProducts.filter(p=>`${p.sku} ${p.name} ${p.barcode||""}`.toLowerCase().includes(q));
+  el.innerHTML=rows.map(p=>`<tr>
+    <td>${p.image_url?`<img class="item-thumb" src="${p.image_url}" alt="">`:`<div class="item-thumb">No photo</div>`}</td>
+    <td><b>${esc(p.sku)}</b></td><td>${esc(p.name)}</td><td>${esc(p.barcode||"")}</td>
+    <td>$${Number(p.cost).toFixed(2)}</td><td>$${Number(p.sale_price).toFixed(2)}</td><td>$${Number(p.wholesale_price||0).toFixed(2)}</td>
+    <td>${p.quantity}</td><td>${p.quantity<=p.reorder_level?'<span class="badge pending">Low</span>':'<span class="badge paid">OK</span>'}</td>
+    <td><button class="btn light" onclick="editProduct(${p.id})">Edit</button> <button class="btn danger" onclick="deleteProduct(${p.id})">Delete</button> <button class="btn light" onclick="clearProductPhoto(${p.id})">Delete Photo</button></td>
+  </tr>`).join("") || `<tr><td colspan="10" class="empty">No products found.</td></tr>`;
+}
+let cart=[];
+
+async function editProduct(id){
+  const p=liveProducts.find(x=>x.id===id); if(!p)return;
+  contentEl.insertAdjacentHTML("beforeend",`
+  <div class="card" id="editProductBox" style="margin-top:15px">
+    <div class="title"><b>Edit Product — ${p.name}</b><button class="btn light" onclick="editProductBox.remove()">Close</button></div>
+    <div class="form-grid">
+      <div><label>SKU</label><input id="eSku" value="${esc(p.sku)}"></div>
+      <div><label>Name</label><input id="eName" value="${esc(p.name)}"></div>
+      <div><label>Barcode</label><input id="eBarcode" value="${esc(p.barcode||"")}"></div>
+      <div><label>Cost</label><input id="eCost" type="number" value="${p.cost}"></div>
+      <div><label>Sale Price</label><input id="ePrice" type="number" value="${p.sale_price}"></div>
+      <div><label>Wholesale Price</label><input id="eWholesale" type="number" value="${p.wholesale_price||0}"></div>
+      <div><label>VIP Price</label><input id="eVip" type="number" value="${p.vip_price||0}"></div>
+      <div><label>Quantity</label><input id="eQty" type="number" value="${p.quantity}"></div>
+      <div><label>Reorder Level</label><input id="eReorder" type="number" value="${p.reorder_level}"></div>
+      <div style="grid-column:1/-1"><label>Item Photo</label>
+<div class="photo-picker">
+  <img id="eImagePreview" class="photo-preview" src="${p.image_url||''}" alt="No photo">
+  <div style="flex:1">
+    <input id="eImageFile" type="file" accept="image/*" onchange="previewProductPhoto(this,'eImagePreview','eImage')">
+    <input id="eImage" type="hidden" value="${esc(p.image_url||"")}">
+    <div class="muted" style="margin-top:6px">Choose a replacement photo from your computer / Pictures / Studio.</div>
+  </div>
+</div></div>
+    </div>
+    <div class="form-actions"><button class="btn primary" onclick="saveEditProduct(${id})">Save Changes</button></div>
+  </div>`);
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+function esc(v){return String(v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+async function saveEditProduct(id){
+  const old=liveProducts.find(x=>x.id===id);
+  const body={
+    sku:eSku.value.trim(),name:eName.value.trim(),barcode:eBarcode.value.trim()||null,
+    category:old.category||"Accessories",product_type:old.product_type||"accessory",
+    cost:Number(eCost.value||0),sale_price:Number(ePrice.value||0),
+    wholesale_price:Number(eWholesale.value||0),vip_price:Number(eVip.value||0),
+    quantity:Number(eQty.value||0),reorder_level:Number(eReorder.value||0),
+    warranty_months:old.warranty_months||0,imei_required:!!old.imei_required,
+    serial_required:!!old.serial_required,image_url:eImage.value.trim()||null
+  };
+  try{await apiJSON("/api/products/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    alert("Product updated.");editProductBox.remove();await refreshLiveProducts();
+  }catch(e){alert(e.message)}
+}
+async function deleteProduct(id){
+  const p=liveProducts.find(x=>x.id===id); if(!p)return;
+  if(!confirm(`Delete "${p.name}"?`))return;
+  try{await apiJSON("/api/products/"+id,{method:"DELETE"});alert("Product deleted.");await refreshLiveProducts();}
+  catch(e){alert(e.message)}
+}
+async function clearProductPhoto(id){
+  const p=liveProducts.find(x=>x.id===id); if(!p)return;
+  if(!p.image_url)return alert("This product has no photo.");
+  if(!confirm(`Delete photo from "${p.name}"?`))return;
+  try{
+    const body={sku:p.sku,name:p.name,barcode:p.barcode||null,category:p.category||"Accessories",product_type:p.product_type||"accessory",cost:Number(p.cost||0),sale_price:Number(p.sale_price||0),wholesale_price:Number(p.wholesale_price||0),vip_price:Number(p.vip_price||0),quantity:Number(p.quantity||0),reorder_level:Number(p.reorder_level||0),warranty_months:Number(p.warranty_months||0),imei_required:!!p.imei_required,serial_required:!!p.serial_required,image_url:null};
+    await apiJSON("/api/products/"+id,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+    await refreshLiveProducts();
+  }catch(e){alert(e.message)}
+}
+
+
+
+function productCard(p){return `<article class="catalog-card">${p.image_url?`<img src="${p.image_url}" alt="${esc(p.name)}">`:`<div class="item-thumb">No Photo</div>`}<h3>${esc(p.name)}</h3><div class="code">${esc(p.sku)} • ${esc(p.barcode||"No barcode")}</div><div class="catalog-price">$${Number(p.sale_price).toFixed(2)}</div><div class="muted">Stock: ${p.quantity} • Wholesale: $${Number(p.wholesale_price||0).toFixed(2)}</div><div class="catalog-actions"><button class="btn light" onclick="editProduct(${p.id})">Edit</button><button class="btn primary" onclick="priceChecker('${esc(p.sku)}')">Price</button></div></article>`}
+async function catalogPage(category,title,subtitle){let addCat=category, addType=category==='Mobile Phones'?'mobile':category==='Computers'?'computer':'accessory';modulePage(title,subtitle,`<button class="btn light" onclick="priceChecker()">⌕ Price Checker</button> <button class="btn primary" onclick="openAddProduct('${category}','${addType}')">＋ Add Product</button>`);contentEl.insertAdjacentHTML('beforeend',`<div class="module"><div class="category-pills"><button onclick="catalogPage('Mobile Phones','Mobile Phones','Phones with photo, price, barcode and stock.')">Phones</button><button onclick="catalogPage('Computers','Computers & Laptops','Laptops and computers with photo, price, barcode and stock.')">Computers</button><button onclick="catalogPage('Accessories','Accessories','Accessories with photo, price, barcode and stock.')">Accessories</button><button onclick="stockLivePage()">All Stock</button></div><div id="catalogGrid" class="catalog-grid"></div></div>`);try{let rows=await apiJSON('/api/products');let f=rows.filter(p=>String(p.category).toLowerCase()===category.toLowerCase());document.getElementById('catalogGrid').innerHTML=f.map(productCard).join('')||'<div class="empty">No items found.</div>'}catch(e){document.getElementById('catalogGrid').innerHTML='<div class="empty">Start SIF server first.</div>'}}
+let stockData=[];async function stockLivePage(){modulePage('Stock Management','ALL ITEMS — Phones, Computers, Laptops and Accessories.',`<button class="btn primary" onclick="priceChecker()">⌕ Price Checker</button>`);contentEl.insertAdjacentHTML('beforeend',`<div class="module"><div class="toolbar"><input id="stockSearch" placeholder="Search all items / SKU / barcode" oninput="filterStock()"><select id="stockCategory" onchange="filterStock()"><option value="">All Categories</option><option value="Mobile Phones">Phones</option><option value="Computers">Computers</option><option value="Accessories">Accessories</option></select><button class="btn light" onclick="loadStockLive()">Refresh</button></div><div class="stock-table-wrap"><table><thead><tr><th>Photo</th><th>Code</th><th>Item</th><th>Category</th><th>Barcode</th><th>Retail</th><th>Wholesale</th><th>VIP</th><th>Qty</th><th>Status</th><th>Actions</th></tr></thead><tbody id="stockRows"></tbody></table></div></div>`);loadStockLive()}
+async function loadStockLive(){try{stockData=await apiJSON('/api/products');renderStock(stockData)}catch(e){let x=document.getElementById('stockRows');if(x)x.innerHTML='<tr><td colspan="11" class="empty">Start SIF server first.</td></tr>'}}
+function filterStock(){let q=(document.getElementById('stockSearch')?.value||'').toLowerCase(),c=document.getElementById('stockCategory')?.value||'';renderStock(stockData.filter(p=>(!c||p.category===c)&&(`${p.sku} ${p.name} ${p.barcode||''} ${p.category}`).toLowerCase().includes(q)))}
+function renderStock(rows){let el=document.getElementById('stockRows');if(!el)return;el.innerHTML=rows.map(p=>`<tr><td>${p.image_url?`<img class="item-thumb" src="${p.image_url}" alt="">`:`<div class="item-thumb"></div>`}</td><td><b>${esc(p.sku)}</b></td><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>${esc(p.barcode||'')}</td><td>$${Number(p.sale_price).toFixed(2)}</td><td>$${Number(p.wholesale_price||0).toFixed(2)}</td><td>$${Number(p.vip_price||0).toFixed(2)}</td><td><b>${p.quantity}</b></td><td><span class="badge ${p.quantity<=p.reorder_level?'pending':'paid'}">${p.quantity<=p.reorder_level?'LOW STOCK':'IN STOCK'}</span></td><td><button class="btn light" onclick="editProduct(${p.id})">Edit</button> <button class="btn primary" onclick="priceChecker('${esc(p.sku)}')">Price</button></td></tr>`).join('')||'<tr><td colspan="11" class="empty">No stock items.</td></tr>'}
+function livePOSPage(){
+  modulePage("Point of Sale","Live checkout: select products, build a cart and save the invoice.",
+  `<button class="btn light" onclick="cart=[];livePOSPage()">Clear Cart</button>`,
+  `<div class="grid2">
+    <div class="card"><div class="toolbar"><input id="posSearch" placeholder="Search product or barcode" oninput="renderPOSProducts()"></div><div id="posProducts"></div></div>
+    <div class="card"><div class="title"><b>Current Invoice</b><span id="cartCount" class="muted">0 items</span></div>
+      <div id="cartLines"></div>
+      <hr><p>Subtotal <b id="cartSub" style="float:right">$0.00</b></p>
+      <p>Discount <input id="saleDiscount" type="number" value="0" min="0" style="width:100px;float:right" oninput="renderCart()"></p>
+      <h2>Total <b id="cartTotal" style="float:right">$0.00</b></h2>
+      <select id="payment" style="margin-bottom:10px"><option value="cash">Cash</option><option value="card">Card</option><option value="account">Customer Account</option></select>
+      <button class="btn primary" style="width:100%" onclick="completeSale()">Complete Sale</button>
+    </div></div>`);
+  refreshLiveProducts();
+}
+function updatePOSProducts(){if(document.getElementById("posProducts")) renderPOSProducts()}
+function renderPOSProducts(){
+  const el=document.getElementById("posProducts"); if(!el)return;
+  const q=(document.getElementById("posSearch")?.value||"").toLowerCase();
+  const rows=liveProducts.filter(p=>`${p.name} ${p.sku} ${p.barcode||""}`.toLowerCase().includes(q));
+  el.innerHTML=rows.map(p=>`<div class="card" style="display:flex;justify-contentEl:space-between;align-items:center;margin-bottom:8px;padding:12px">
+    <div><b>${p.name}</b><div class="muted">${p.sku} • ${p.barcode||"No barcode"} • Stock: ${p.quantity}</div></div>
+    <button class="btn primary" ${p.quantity<=0?"disabled":""} onclick="addToCart(${p.id})">$${Number(p.sale_price).toFixed(2)} ＋</button>
+  </div>`).join("")||`<div class="empty">No matching products.</div>`;
+}
+function addToCart(id){
+  const p=liveProducts.find(x=>x.id===id); if(!p)return;
+  const existing=cart.find(x=>x.product_id===id);
+  if(existing){if(existing.quantity<p.quantity)existing.quantity++;}else cart.push({product_id:id,name:p.name,price:Number(p.sale_price),quantity:1,max:p.quantity});
+  renderCart();
+}
+function renderCart(){
+  const lines=document.getElementById("cartLines"); if(!lines)return;
+  let sub=0;
+  lines.innerHTML=cart.map((x,i)=>{let t=x.price*x.quantity;sub+=t;return `<div style="padding:9px 0;border-bottom:1px solid var(--border)">
+    <b>${x.name}</b><span style="float:right">$${t.toFixed(2)}</span><div class="muted">Qty <button class="btn light" onclick="changeQty(${i},-1)">−</button> ${x.quantity} <button class="btn light" onclick="changeQty(${i},1)">＋</button></div></div>`}).join("")||`<div class="empty">Cart is empty.</div>`;
+  const disc=Number(document.getElementById("saleDiscount")?.value||0), total=Math.max(0,sub-disc);
+  document.getElementById("cartSub").textContent="$"+sub.toFixed(2);
+  document.getElementById("cartTotal").textContent="$"+total.toFixed(2);
+  document.getElementById("cartCount").textContent=cart.reduce((a,x)=>a+x.quantity,0)+" items";
+}
+function changeQty(i,d){let x=cart[i];x.quantity+=d;if(x.quantity<=0)cart.splice(i,1);else if(x.quantity>x.max)x.quantity=x.max;renderCart()}
+async function completeSale(){
+  if(!cart.length){alert("Cart is empty.");return}
+  const discount=Number(document.getElementById("saleDiscount").value||0);
+  try{
+    const r=await apiJSON("/api/sales",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({discount,payment_method:document.getElementById("payment").value,
+      items:cart.map(x=>({product_id:x.product_id,quantity:x.quantity,unit_price:x.price}))})});
+    alert(`Sale completed: ${r.invoice_no} — $${Number(r.total).toFixed(2)}`);
+    cart=[]; await refreshLiveProducts(); renderCart();
+  }catch(e){alert(e.message)}
+}
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&document.activeElement&&(document.activeElement.id==="u"||document.activeElement.id==="p"))login()});
+
+// ===== PHASE 14 BUSINESS WORKFLOW OVERRIDES =====
+let settingsCache={usd_lbp:89500,vat_rate:11,vat_enabled:'true',company_name:'SIF Mobile & Computer',invoice_prefix:'INV-'};
+async function loadSettings(){try{settingsCache=Object.assign(settingsCache,await apiJSON('/api/settings'))}catch(e){} return settingsCache}
+function moneyDual(usd){const u=Number(usd||0), r=Number(settingsCache.usd_lbp||89500);return `<div class="money-row"><span class="money">$${u.toFixed(2)}</span><span class="money">${Math.round(u*r).toLocaleString()} LBP</span></div>`}
+function openModal(title,body,actions=''){const old=document.getElementById('globalModal');if(old)old.remove();document.body.insertAdjacentHTML('beforeend',`<div class="modal-back" id="globalModal"><div class="modal-box"><div class="title"><b>${title}</b><button class="btn light" onclick="globalModal.remove()">Close</button></div>${body}<div class="form-actions">${actions}</div></div></div>`)}
+function esc2(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+
+async function priceChecker(initial=''){
+ await loadSettings();
+ openModal('SIF Professional Price Checker',`<div class="toolbar"><input id="pcq" value="${esc2(initial)}" placeholder="Product name / SKU / barcode" style="flex:1"><select id="pct"><option value="retail">Retail</option><option value="wholesale">Wholesale</option><option value="vip">VIP</option></select><button class="btn primary" id="pcCheckBtn">Check Price</button></div><div id="pcResults" style="margin-top:18px"></div>`);
+ const sel=document.getElementById('pct'), btn=document.getElementById('pcCheckBtn'), q=document.getElementById('pcq');
+ if(btn)btn.onclick=runPriceCheck;
+ if(sel)sel.onchange=runPriceCheck;
+ if(q)q.onkeydown=e=>{if(e.key==='Enter')runPriceCheck()};
+ if(initial) await runPriceCheck();
+}
+async function runPriceCheck(){
+ const q=(document.getElementById('pcq')?.value||'').trim().toLowerCase();
+ const type=document.getElementById('pct')?.value||'retail';
+ const box=document.getElementById('pcResults'); if(!box)return;
+ try{
+  const rows=await apiJSON('/api/products');
+  const matches=rows.filter(p=>!q || `${p.name||''} ${p.sku||''} ${p.barcode||''}`.toLowerCase().includes(q));
+  box.innerHTML=matches.map(p=>{
+   const price=type==='wholesale'?Number(p.wholesale_price||0):type==='vip'?Number(p.vip_price||0):Number(p.sale_price||0);
+   const label=type==='wholesale'?'WHOLESALE PRICE':type==='vip'?'VIP PRICE':'RETAIL PRICE';
+   const lbp=Math.round(price*Number(settingsCache.usd_lbp||89500));
+   return `<article class="card" style="max-width:560px"><div style="display:flex;gap:16px;align-items:center">${p.image_url?`<img src="${p.image_url}" style="width:90px;height:90px;object-fit:cover;border-radius:12px">`:`<div class="item-thumb">No Photo</div>`}<div><h2 style="margin:0 0 6px">${esc2(p.name)}</h2><div class="muted">SKU: ${esc2(p.sku)} • Barcode: ${esc2(p.barcode||'-')} • Stock: ${p.quantity}</div></div></div><div style="margin-top:18px"><div class="muted">${label}</div><div class="price-big">$${price.toFixed(2)}</div><div style="font-size:20px;font-weight:800">${lbp.toLocaleString()} LBP</div></div></article>`;
+  }).join('')||'<div class="empty">No matching product.</div>';
+ }catch(e){box.innerHTML=`<div class="empty">Cannot load products: ${esc2(e.message)}</div>`}
+}
+
+async function customers(){const rows=await apiJSON('/api/customers').catch(()=>[]);modulePage('Customers','Customer accounts, balances and history.',`<button class="btn primary" onclick="customerForm()">＋ Add Customer</button>`,`<div class="toolbar"><input id="custQ" placeholder="Search customer / phone / code" oninput="filterCustomers()"></div><div id="custTable"></div>`);window._custRows=rows;renderCustomers(rows)}
+function renderCustomers(rows){const el=document.getElementById('custTable');if(!el)return;el.innerHTML=`<table><thead><tr><th>Code</th><th>Customer</th><th>Phone</th><th>Address</th><th>Balance</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc2(x.code)}</td><td>${esc2(x.name)}</td><td>${esc2(x.phone||'')}</td><td>${esc2(x.address||'')}</td><td>${moneyDual(x.balance)}</td></tr>`).join('')}</tbody></table>`}
+function filterCustomers(){const q=(document.getElementById('custQ').value||'').toLowerCase();renderCustomers((window._custRows||[]).filter(x=>`${x.code} ${x.name} ${x.phone||''}`.toLowerCase().includes(q)))}
+function customerForm(){openModal('Add Customer',`<div class="form-grid"><div><label>Code</label><input id="ccode" value="CUS-${String((window._custRows||[]).length+1).padStart(4,'0')}"></div><div><label>Name</label><input id="cname"></div><div><label>Phone</label><input id="cphone"></div><div><label>Address</label><input id="caddr"></div></div>`,`<button class="btn primary" onclick="saveCustomer()">Save Customer</button>`)}
+async function saveCustomer(){try{await apiJSON('/api/customers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:ccode.value,name:cname.value,phone:cphone.value,address:caddr.value})});globalModal.remove();customers()}catch(e){alert(e.message)}}
+
+async function suppliers(){const rows=await apiJSON('/api/suppliers').catch(()=>[]);modulePage('Suppliers','Supplier accounts and purchase history.',`<button class="btn primary" onclick="supplierForm()">＋ Add Supplier</button>`,`<div id="supTable"></div>`);window._supRows=rows;document.getElementById('supTable').innerHTML=`<table><tr><th>Code</th><th>Supplier</th><th>Phone</th><th>Address</th><th>Balance</th></tr>${rows.map(x=>`<tr><td>${esc2(x.code)}</td><td>${esc2(x.name)}</td><td>${esc2(x.phone||'')}</td><td>${esc2(x.address||'')}</td><td>${moneyDual(x.balance)}</td></tr>`).join('')}</table>`}
+function supplierForm(){openModal('Add Supplier',`<div class="form-grid"><div><label>Code</label><input id="scode" value="SUP-${String((window._supRows||[]).length+1).padStart(4,'0')}"></div><div><label>Name</label><input id="sname"></div><div><label>Phone</label><input id="sphone"></div><div><label>Address</label><input id="saddr"></div></div>`,`<button class="btn primary" onclick="saveSupplier()">Save Supplier</button>`)}
+async function saveSupplier(){try{await apiJSON('/api/suppliers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:scode.value,name:sname.value,phone:sphone.value,address:saddr.value})});globalModal.remove();suppliers()}catch(e){alert(e.message)}}
+
+async function purchases(){
+ await loadSettings();
+ const rows=await apiJSON('/api/purchases').catch(()=>[]);
+ modulePage('Purchases','Official purchase invoices, supplier accounts and stock receiving.',`<button class="btn primary" onclick="purchaseForm()">＋ New Purchase</button>`,
+ `<div class="module"><table><thead><tr><th>Invoice</th><th>Date</th><th>Supplier</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Payment</th></tr></thead><tbody>${rows.map(x=>`<tr><td><b>${esc2(x.invoice_no)}</b></td><td>${new Date(x.created_at).toLocaleString()}</td><td>${x.supplier_id?('Supplier #'+x.supplier_id):'Walk-in Supplier'}</td><td>${moneyDual(x.subtotal)}</td><td>${x.vat_enabled?esc2(x.vat_rate+'%'):'No VAT'}</td><td>${moneyDual(x.total)}</td><td>${esc2(x.payment_method)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No purchase invoices yet.</td></tr>'}</tbody></table></div>`);
+}
+async function purchaseForm(){
+ try{
+  await loadSettings();
+  const [ps,sups]=await Promise.all([apiJSON('/api/products'),apiJSON('/api/suppliers')]);
+  if(!ps.length){alert('No products available. Add a product first.');return;}
+  const productOptions=ps.map(p=>`<option value="${p.id}" data-cost="${Number(p.cost||0)}">${esc2(p.name)} — ${esc2(p.sku)} — Cost $${Number(p.cost||0).toFixed(2)}</option>`).join('');
+  const supplierOptions=sups.map(s=>`<option value="${s.id}">${esc2(s.name)}</option>`).join('');
+  openModal('New Official Purchase',`<div class="form-grid">
+   <div><label>Supplier</label><select id="purSup"><option value="">Walk-in Supplier</option>${supplierOptions}</select></div>
+   <div><label>Payment</label><select id="purPay"><option value="cash">Cash</option><option value="card">Card</option><option value="account">Supplier Account</option></select></div>
+   <div style="grid-column:1/-1"><label>Product</label><select id="purProd">${productOptions}</select></div>
+   <div><label>Quantity</label><input id="purQty" type="number" value="1" min="1" step="1"></div>
+   <div><label>Unit Cost USD</label><input id="purCost" type="number" step="0.01" min="0"></div>
+   <div><label>VAT</label><label class="switch"><input id="purVat" type="checkbox"> Enable VAT</label></div>
+   <div><label>VAT Rate %</label><input id="purVatRate" type="number" value="${Number(settingsCache.vat_rate||11)}" step="0.01" min="0"></div>
+   <div><label>Total</label><input id="purTotal" readonly></div>
+  </div><div id="purchaseError" class="empty" style="display:none;margin-top:12px"></div>`,
+  `<button class="btn light" onclick="document.getElementById('globalModal')?.remove()">Cancel</button><button class="btn primary" id="savePurchaseBtn">Save Official Purchase Invoice</button>`);
+  const prod=document.getElementById('purProd'), cost=document.getElementById('purCost'), qty=document.getElementById('purQty'), vat=document.getElementById('purVat'), rate=document.getElementById('purVatRate'), total=document.getElementById('purTotal');
+  function recalc(){const sub=Number(cost.value||0)*Number(qty.value||0);const v=vat.checked?sub*Number(rate.value||0)/100:0;total.value=(sub+v).toFixed(2);}
+  function setCost(){cost.value=Number(prod.selectedOptions[0]?.dataset.cost||0).toFixed(2);recalc()}
+  prod.onchange=setCost; qty.oninput=recalc; cost.oninput=recalc; vat.onchange=recalc; rate.oninput=recalc; setCost();
+  document.getElementById('savePurchaseBtn').onclick=savePurchase;
+ }catch(e){alert('Purchase screen error: '+e.message)}
+}
+function setPurchaseCost(){const o=document.getElementById('purProd')?.selectedOptions?.[0];const el=document.getElementById('purCost');if(o&&el){el.value=Number(o.dataset.cost||0).toFixed(2);el.dispatchEvent(new Event('input'));}}
+async function savePurchase(){
+ const err=document.getElementById('purchaseError');
+ try{
+  const supplier=document.getElementById('purSup')?.value||'';
+  const product=document.getElementById('purProd')?.value||'';
+  const qty=Number(document.getElementById('purQty')?.value||0);
+  const cost=Number(document.getElementById('purCost')?.value||0);
+  const vat=document.getElementById('purVat')?.checked||false;
+  const vatRate=Number(document.getElementById('purVatRate')?.value||0);
+  const payment=document.getElementById('purPay')?.value||'cash';
+  if(!product)throw new Error('Select a product.');
+  if(!Number.isInteger(qty)||qty<=0)throw new Error('Quantity must be a whole number greater than 0.');
+  if(!Number.isFinite(cost)||cost<0)throw new Error('Unit cost is invalid.');
+  const r=await apiJSON('/api/purchases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({supplier_id:supplier?Number(supplier):null,payment_method:payment,vat_enabled:vat,vat_rate:vat?vatRate:0,items:[{product_id:Number(product),quantity:qty,unit_cost:cost}]})});
+  document.getElementById('globalModal')?.remove();
+  alert(`Purchase ${r.invoice_no} saved successfully.\nTotal: $${Number(r.total).toFixed(2)}\nStock updated: +${qty}`);
+  purchases();
+ }catch(e){if(err){err.style.display='block';err.textContent='Purchase failed: '+e.message}else alert('Purchase failed: '+e.message)}
+}
+
+async function sales(){const rows=await apiJSON('/api/sales').catch(()=>[]);modulePage('Sales','Official sales invoices, VAT, payments and customer accounts.',`<button class="btn primary" onclick="page('pos')">＋ New Sale</button>`,`<table><tr><th>Invoice</th><th>Date</th><th>Subtotal</th><th>VAT</th><th>Total</th><th>Payment</th></tr>${rows.map(x=>`<tr><td>${x.invoice_no}</td><td>${new Date(x.created_at).toLocaleString()}</td><td>${esc2(x.customer_name||"Walk-in Customer")}</td><td>${moneyDual(x.subtotal)}</td><td>${x.vat_enabled?x.vat_rate+'%':'No VAT'}</td><td>${moneyDual(x.total)}</td><td>${x.payment_method}</td></tr>`).join('')}</table>`)}
+
+async function repairs(){const rows=await apiJSON('/api/repairs').catch(()=>[]);modulePage('Repair Center','Full repair intake, status and cost tracking.',`<button class="btn primary" onclick="repairForm()">＋ New Repair</button>`,`<table><tr><th>Ticket</th><th>Device</th><th>IMEI/Serial</th><th>Problem</th><th>Status</th><th>Cost</th></tr>${rows.map(x=>`<tr><td>${x.ticket_no}</td><td>${esc2(x.device_name)}</td><td>${esc2(x.imei_or_serial||'')}</td><td>${esc2(x.problem)}</td><td>${esc2(x.status)}</td><td>${moneyDual(x.estimated_cost)}</td></tr>`).join('')}</table>`)}
+async function repairForm(){const cs=await apiJSON('/api/customers').catch(()=>[]);openModal('New Repair',`<div class="form-grid"><div><label>Customer</label><select id="repCust"><option value="">Walk-in</option>${cs.map(c=>`<option value="${c.id}">${esc2(c.name)}</option>`).join('')}</select></div><div><label>Device</label><input id="repDevice" placeholder="iPhone / Laptop"></div><div><label>IMEI / Serial</label><input id="repSerial"></div><div><label>Status</label><select id="repStatus"><option value="received">Received</option><option value="diagnosing">Diagnosing</option><option value="waiting_parts">Waiting Parts</option><option value="repairing">Repairing</option><option value="ready">Ready</option><option value="delivered">Delivered</option></select></div><div style="grid-column:1/-1"><label>Problem</label><textarea id="repProblem"></textarea></div><div><label>Estimated Cost $</label><input id="repCost" type="number" step="0.01"></div></div>`,`<button class="btn primary" onclick="saveRepair()">Save Repair Ticket</button>`)}
+async function saveRepair(){try{const r=await apiJSON('/api/repairs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_id:repCust.value?Number(repCust.value):null,device_name:repDevice.value,imei_or_serial:repSerial.value,problem:repProblem.value,status:repStatus.value,estimated_cost:Number(repCost.value||0)})});globalModal.remove();alert(`Repair ${r.ticket_no} saved`);repairs()}catch(e){alert(e.message)}}
+
+async function settings(){await loadSettings();modulePage('Settings','Company, currency, invoice and VAT settings.',`<button class="btn primary" onclick="saveSettings()">Save Settings</button>`,`<div class="form-grid"><div><label>Company Name</label><input id="setCompany" value="${esc2(settingsCache.company_name)}"></div><div><label>USD → LBP</label><input id="setRate" type="number" value="${Number(settingsCache.usd_lbp)}"></div><div><label>VAT %</label><input id="setVat" type="number" step="0.01" value="${Number(settingsCache.vat_rate)}"></div><div><label class="switch"><input id="setVatOn" type="checkbox" ${String(settingsCache.vat_enabled)==='true'?'checked':''}> Enable VAT by default</label></div><div><label>Invoice Prefix</label><input id="setPrefix" value="${esc2(settingsCache.invoice_prefix)}"></div></div>`)}
+async function saveSettings(){for(const [key,val] of [['company_name',setCompany.value],['usd_lbp',setRate.value],['vat_rate',setVat.value],['vat_enabled',String(setVatOn.checked)],['invoice_prefix',setPrefix.value]])await apiJSON('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,value:val})});await loadSettings();alert('Settings saved');settings()}
+
+async function reports(){const r=await apiJSON('/api/reports/summary').catch(()=>({}));modulePage('Reports','Business overview and official document totals.',`<button class="btn primary" onclick="page('sales')">Sales Invoices</button>`,`<div class="stats">${stat('Products',r.products||0,'','◈')}${stat('Customers',r.customers||0,'','♙')}${stat('Suppliers',r.suppliers||0,'','▤')}${stat('Repairs',r.repairs||0,'','⚒')}</div><div class="grid2"><div class="card"><h3>Sales Total</h3>${moneyDual(r.sales_total||0)}</div><div class="card"><h3>Purchases Total</h3>${moneyDual(r.purchase_total||0)}</div></div>`)}
+
+// POS with VAT / customer / currency and official invoice preview
+async function livePOSPage(){await loadSettings();modulePage('Point of Sale','Official sales invoice — Retail / Wholesale / VIP, VAT optional, USD + LBP.',`<button class="btn light" onclick="cart=[];livePOSPage()">Clear Cart</button>`,`<div class="grid2"><div class="card"><div class="toolbar"><input id="posSearch" placeholder="Scan barcode or search product" oninput="renderPOSProducts()"></div><div id="posProducts"></div></div><div class="card"><div class="title"><b>Current Invoice</b><span id="cartCount" class="muted">0 items</span></div><div class="form-grid"><div><label>Price Type</label><select id="posType" onchange="applyPOSPriceType()"><option value="retail">Retail</option><option value="wholesale">Wholesale</option><option value="vip">VIP</option></select></div><div><label>Customer</label><select id="posCustomer"><option value="">Walk-in Customer</option></select></div></div><div id="cartLines"></div><hr><p>Subtotal <b id="cartSub" style="float:right">$0.00</b></p><p>Discount <input id="saleDiscount" type="number" value="0" min="0" style="width:100px;float:right" oninput="renderCart()"></p><label class="switch"><input id="saleVat" type="checkbox" ${String(settingsCache.vat_enabled)==='true'?'checked':''} onchange="renderCart()"> VAT <span>${settingsCache.vat_rate}%</span></label><h2>Total <b id="cartTotal" style="float:right">$0.00</b></h2><div id="cartLbp" class="muted"></div><select id="payment" style="margin:10px 0"><option value="cash">Cash</option><option value="card">Card</option><option value="account">Customer Account</option></select><button class="btn primary" style="width:100%" onclick="completeSale()">Save Official Invoice</button></div></div>`);refreshLiveProducts();loadPOSCustomers()}
+async function loadPOSCustomers(){try{const rows=await apiJSON("/api/customers");const el=document.getElementById("posCustomer");if(el)el.innerHTML=`<option value="">Walk-in Customer</option>${rows.map(c=>`<option value="${c.id}">${esc2(c.name)}${c.phone?" — "+esc2(c.phone):""}</option>`).join("")}`}catch(e){}}
+function applyPOSPriceType(){cart.forEach(x=>{const p=liveProducts.find(p=>p.id===x.product_id);if(p)x.price=Number(document.getElementById('posType').value==='vip'?p.vip_price:document.getElementById('posType').value==='wholesale'?p.wholesale_price:p.sale_price)});renderCart()}
+function addToCart(id){const p=liveProducts.find(x=>x.id===id);if(!p)return;const existing=cart.find(x=>x.product_id===id);const type=document.getElementById('posType')?.value||'retail';const price=Number(type==='vip'?p.vip_price:type==='wholesale'?p.wholesale_price:p.sale_price);if(existing){if(existing.quantity<p.quantity)existing.quantity++}else cart.push({product_id:id,name:p.name,price,quantity:1,max:p.quantity});renderCart()}
+function renderCart(){const lines=document.getElementById('cartLines');if(!lines)return;let sub=0;lines.innerHTML=cart.map((x,i)=>{let t=x.price*x.quantity;sub+=t;return `<div style="padding:9px 0;border-bottom:1px solid var(--border)"><b>${esc2(x.name)}</b><span style="float:right">$${t.toFixed(2)}</span><div class="muted">Qty <button class="btn light" onclick="changeQty(${i},-1)">−</button> ${x.quantity} <button class="btn light" onclick="changeQty(${i},1)">＋</button></div></div>`}).join('')||'<div class="empty">Cart is empty.</div>';const disc=Number(document.getElementById('saleDiscount')?.value||0),net=Math.max(0,sub-disc),vat=document.getElementById('saleVat')?.checked?net*Number(settingsCache.vat_rate||0)/100:0,total=net+vat;document.getElementById('cartSub').textContent='$'+sub.toFixed(2);document.getElementById('cartTotal').textContent='$'+total.toFixed(2);document.getElementById('cartLbp').textContent=Math.round(total*Number(settingsCache.usd_lbp||89500)).toLocaleString()+' LBP';document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.quantity,0)+' items'}
+async function completeSale(){if(!cart.length)return alert('Cart is empty');try{const type=document.getElementById('posType').value;const r=await apiJSON('/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_id:document.getElementById('posCustomer').value?Number(document.getElementById('posCustomer').value):null,discount:Number(document.getElementById('saleDiscount').value||0),payment_method:document.getElementById('payment').value,vat_enabled:document.getElementById('saleVat').checked,vat_rate:Number(settingsCache.vat_rate||0),currency:'USD',items:cart.map(x=>({product_id:x.product_id,quantity:x.quantity,unit_price:x.price}))})});showInvoice(r.invoice_no,r.subtotal,r.vat,r.total,document.getElementById("posCustomer").selectedOptions[0]?.textContent||"Walk-in Customer");cart=[];await refreshLiveProducts();renderCart()}catch(e){alert(e.message)}}
+function showInvoice(no,sub,vat,total,customer){openModal('Official Invoice',`<div class="invoice-preview" id="printArea"><h2>${esc2(settingsCache.company_name)}</h2><p>Invoice: <b>${no}</b><br>Customer: <b>${esc2(customer)}</b><br>Date: ${new Date().toLocaleString()}</p><hr><p>Subtotal: $${Number(sub).toFixed(2)}</p><p>VAT: $${Number(vat||0).toFixed(2)}</p><h2>Total: $${Number(total).toFixed(2)}</h2><p>${Math.round(Number(total)*Number(settingsCache.usd_lbp||89500)).toLocaleString()} LBP</p><p style="text-align:center">Thank you</p></div>`,`<button class="btn primary" onclick="window.print()">Print Official Invoice</button>`)}
+
+
+
+/* ===== PHASE 20 PROFESSIONAL POS / PRICE WINDOW / OFFICIAL DOCUMENTS ===== */
+async function priceChecker(initial=''){
+ await loadSettings();
+ openModal('Professional Price Checker',`<div class="price-window" style="margin:-22px;padding:0;overflow:hidden;border-radius:18px">
+  <div class="pw-head"><div><div class="pw-brand">SIF <span>Mobile & Computer</span></div><div style="font-size:12px;color:#c8d9eb;margin-top:7px">PROFESSIONAL PRICE CHECKER</div></div><button class="btn light" onclick="document.getElementById('globalModal')?.remove()">Close</button></div>
+  <div class="pw-body"><div class="pw-search"><div class="pw-row"><input id="pcq" value="${esc2(initial)}" placeholder="Search product, SKU or barcode" style="flex:1;min-width:260px"><select id="pct"><option value="retail">RETAIL</option><option value="wholesale">WHOLESALE</option><option value="vip">VIP</option></select><button class="pw-btn" id="pcCheckBtn">CHECK PRICE</button></div></div><div id="pcResults" class="pw-grid"></div></div></div>`);
+ document.getElementById('pcCheckBtn').onclick=runPriceCheck;document.getElementById('pct').onchange=runPriceCheck;document.getElementById('pcq').onkeydown=e=>{if(e.key==='Enter')runPriceCheck()};await runPriceCheck();
+}
+async function runPriceCheck(){const q=(document.getElementById('pcq')?.value||'').trim().toLowerCase(),type=document.getElementById('pct')?.value||'retail',box=document.getElementById('pcResults');if(!box)return;try{const rows=await apiJSON('/api/products');const matches=rows.filter(p=>!q||`${p.name} ${p.sku} ${p.barcode||''}`.toLowerCase().includes(q));box.innerHTML=matches.map(p=>{const price=type==='retail'?Number(p.sale_price||0):type==='wholesale'?Number(p.wholesale_price||0):Number(p.vip_price||0);const label=type==='retail'?'RETAIL PRICE':type==='wholesale'?'WHOLESALE PRICE':'VIP PRICE';const lbp=Math.round(price*Number(settingsCache.usd_lbp||89500));return `<article class="pw-card"><div style="display:flex;gap:12px;align-items:center">${p.image_url?`<img src="${p.image_url}" style="width:92px;height:92px;object-fit:contain;border-radius:12px;background:#f5f8fc">`:`<div class="item-thumb">No Photo</div>`}<div><h3 style="margin:0">${esc2(p.name)}</h3><div class="pw-meta">${esc2(p.sku)} • ${esc2(p.barcode||'-')} • Stock ${p.quantity}</div></div></div><div class="pw-meta" style="margin-top:14px">${label}</div><div class="pw-price">$${price.toFixed(2)}</div><div style="font-size:18px;font-weight:900">${lbp.toLocaleString()} LBP</div></article>`}).join('')||'<div class="empty" style="grid-column:1/-1">No matching product.</div>'}catch(e){box.innerHTML=`<div class="empty" style="grid-column:1/-1">${esc2(e.message)}</div>`}}
+
+let purchaseLines20=[];
+async function purchaseForm(){await loadSettings();try{const [ps,sups]=await Promise.all([apiJSON('/api/products'),apiJSON('/api/suppliers')]);if(!ps.length){alert('Add products first.');return}purchaseLines20=[];window.purchaseProducts20=ps;const prodOpts=ps.map(p=>`<option value="${p.id}">${esc2(p.name)} — ${esc2(p.sku)} — Cost $${Number(p.cost||0).toFixed(2)}</option>`).join(''),supOpts=sups.map(s=>`<option value="${s.id}">${esc2(s.name)}</option>`).join('');openModal('OFFICIAL PURCHASE INVOICE',`<div class="form-grid"><div><label>Supplier</label><select id="p20sup"><option value="">Walk-in Supplier</option>${supOpts}</select></div><div><label>Payment</label><select id="p20pay"><option value="cash">Cash</option><option value="card">Card</option><option value="account">Supplier Account</option></select></div><div style="grid-column:1/-1"><label>Product</label><select id="p20prod">${prodOpts}</select></div><div><label>Quantity</label><input id="p20qty" type="number" min="1" value="1"></div><div><label>Unit Cost USD</label><input id="p20cost" type="number" min="0" step="0.01"></div><div><button class="btn light" id="p20add">＋ Add Item</button></div><div><label class="switch"><input id="p20vat" type="checkbox"> VAT</label></div><div><label>VAT Rate %</label><input id="p20rate" type="number" value="${Number(settingsCache.vat_rate||11)}" step="0.01"></div></div><div id="p20lines" style="margin-top:16px"></div><div class="card" style="margin-top:14px"><b>Subtotal</b><span id="p20sub" style="float:right">$0.00</span><br><b>VAT</b><span id="p20vatamt" style="float:right">$0.00</span><hr><h2>Total <span id="p20total" style="float:right">$0.00</span></h2></div>`,`<button class="btn light" onclick="globalModal.remove()">Cancel</button><button class="btn primary" id="p20save">Save Official Purchase</button>`);const sync=()=>{const p=window.purchaseProducts20.find(x=>x.id==p20prod.value);p20cost.value=Number(p?.cost||0).toFixed(2)};sync();p20prod.onchange=sync;p20add.onclick=()=>{const p=window.purchaseProducts20.find(x=>x.id==p20prod.value),q=Number(p20qty.value||0),c=Number(p20cost.value||0);if(!p||q<=0||c<0)return alert('Check product, quantity and cost.');purchaseLines20.push({product_id:p.id,name:p.name,quantity:q,unit_cost:c});renderPurchase20()};p20vat.onchange=renderPurchase20;p20rate.oninput=renderPurchase20;p20save.onclick=savePurchase20;renderPurchase20()}catch(e){alert('Purchase error: '+e.message)}}
+function renderPurchase20(){const el=document.getElementById('p20lines');if(!el)return;let sub=0;el.innerHTML=purchaseLines20.map((x,i)=>{const t=x.quantity*x.unit_cost;sub+=t;return `<div style="padding:10px;border-bottom:1px solid var(--border)"><b>${esc2(x.name)}</b> × ${x.quantity}<span style="float:right">$${t.toFixed(2)} <button class="btn danger" onclick="purchaseLines20.splice(${i},1);renderPurchase20()">×</button></span></div>`}).join('')||'<div class="empty">Add items to purchase.</div>';const vat=p20vat.checked?sub*Number(p20rate.value||0)/100:0;p20sub.textContent='$'+sub.toFixed(2);p20vatamt.textContent='$'+vat.toFixed(2);p20total.textContent='$'+(sub+vat).toFixed(2)}
+async function savePurchase20(){try{if(!purchaseLines20.length)throw Error('Add at least one item.');const r=await apiJSON('/api/purchases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({supplier_id:p20sup.value?Number(p20sup.value):null,payment_method:p20pay.value,vat_enabled:p20vat.checked,vat_rate:p20vat.checked?Number(p20rate.value||0):0,items:purchaseLines20.map(x=>({product_id:x.product_id,quantity:x.quantity,unit_cost:x.unit_cost}))})});const supplier=p20sup.selectedOptions[0]?.textContent||'Walk-in Supplier';const html=officialPurchaseInvoice20(r,supplier);globalModal.remove();openModal('OFFICIAL PURCHASE INVOICE',html,`<button class="btn primary" onclick="printInvoice20()">Print Official Invoice</button>`);purchaseLines20=[]}catch(e){alert('Purchase failed: '+e.message)}}
+function officialPurchaseInvoice20(r,supplier){return `<div class="invoice-preview" id="purchasePrintArea"><h1 style="margin:0">${esc2(settingsCache.company_name)}</h1><h3>OFFICIAL PURCHASE INVOICE</h3><p>Invoice: <b>${esc2(r.invoice_no)}</b><br>Date: ${new Date().toLocaleString()}<br>Supplier: <b>${esc2(supplier)}</b></p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Item</th><th>Qty</th><th>Cost</th><th>Total</th></tr>${purchaseLines20.map(x=>`<tr><td>${esc2(x.name)}</td><td style="text-align:center">${x.quantity}</td><td style="text-align:right">$${x.unit_cost.toFixed(2)}</td><td style="text-align:right">$${(x.unit_cost*x.quantity).toFixed(2)}</td></tr>`).join('')}</table><hr><p>Subtotal <b style="float:right">$${Number(r.subtotal).toFixed(2)}</b></p><p>VAT <b style="float:right">$${Number(r.vat||0).toFixed(2)}</b></p><h2>Total <b style="float:right">$${Number(r.total).toFixed(2)}</b></h2><p style="text-align:right">${Math.round(Number(r.total)*Number(settingsCache.usd_lbp||89500)).toLocaleString()} LBP</p></div>`}
+function printInvoice20(){const a=document.getElementById('purchasePrintArea');if(!a)return;const w=window.open('','_blank','width=900,height=900');if(!w)return;w.document.write('<html><head><title>Official Purchase Invoice</title><style>body{font-family:Arial;padding:30px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #ddd}</style></head><body>'+a.outerHTML+'</body></html>');w.document.close();w.print()}
+
+async function livePOSPage(){await loadSettings();const cs=await apiJSON('/api/customers').catch(()=>[]);modulePage('Point of Sale','OFFICIAL SALES INVOICE — multiple items, customer, VAT and print.',`<button class="btn light" onclick="cart=[];livePOSPage()">Clear Cart</button>`,`<div class="grid2"><div class="card"><div class="toolbar"><input id="posSearch" placeholder="Search product / barcode" oninput="renderPOSProducts()"></div><div id="posProducts"></div></div><div class="card"><div class="title"><b>OFFICIAL SALES INVOICE</b><span id="cartCount" class="muted">0 items</span></div><div class="form-grid"><div><label>Price Type</label><select id="posType" onchange="applyPOSPriceType()"><option value="retail">Retail</option><option value="wholesale">Wholesale</option><option value="vip">VIP</option></select></div><div><label>Customer</label><select id="posCustomer"><option value="">Walk-in Customer</option>${cs.map(c=>`<option value="${c.id}">${esc2(c.name)}</option>`).join('')}</select></div><div><label>Payment</label><select id="payment"><option value="cash">Cash</option><option value="card">Card</option><option value="account">Customer Account</option></select></div><div><label>Discount USD</label><input id="saleDiscount" type="number" value="0" min="0" step="0.01" oninput="renderCart()"></div><div><label>VAT Rate %</label><input id="saleVatRate20" type="number" value="${Number(settingsCache.vat_rate||11)}" step="0.01" oninput="renderCart()"></div><div><label class="switch"><input id="saleVat" type="checkbox" ${String(settingsCache.vat_enabled)==='true'?'checked':''} onchange="renderCart()"> VAT</label></div></div><div id="cartLines"></div><hr><p>Subtotal <b id="cartSub" style="float:right">$0.00</b></p><p>VAT <b id="cartVat20" style="float:right">$0.00</b></p><h2>Total <b id="cartTotal" style="float:right">$0.00</b></h2><div id="cartLbp" class="muted"></div><button class="btn primary" style="width:100%;margin-top:12px" onclick="completeSale20()">SAVE + OFFICIAL INVOICE</button></div></div>`);refreshLiveProducts();renderCart()}
+function renderCart(){const el=document.getElementById('cartLines');if(!el)return;let sub=0;el.innerHTML=cart.map((x,i)=>{const t=x.price*x.quantity;sub+=t;return `<div style="padding:10px;border-bottom:1px solid var(--border)"><b>${esc2(x.name)}</b><span style="float:right">$${t.toFixed(2)}</span><div class="muted">Qty <button class="btn light" onclick="changeQty(${i},-1)">−</button> ${x.quantity} <button class="btn light" onclick="changeQty(${i},1)">＋</button></div></div>`}).join('')||'<div class="empty">Invoice is empty.</div>';const d=Number(document.getElementById('saleDiscount')?.value||0),net=Math.max(0,sub-d),rate=Number(document.getElementById('saleVatRate20')?.value||0),vat=document.getElementById('saleVat')?.checked?net*rate/100:0,total=net+vat;document.getElementById('cartSub').textContent='$'+sub.toFixed(2);document.getElementById('cartVat20').textContent='$'+vat.toFixed(2);document.getElementById('cartTotal').textContent='$'+total.toFixed(2);document.getElementById('cartLbp').textContent=Math.round(total*Number(settingsCache.usd_lbp||89500)).toLocaleString()+' LBP';document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.quantity,0)+' items'}
+async function completeSale20(){if(!cart.length)return alert('Invoice is empty.');try{const r=await apiJSON('/api/sales',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer_id:document.getElementById('posCustomer').value?Number(document.getElementById('posCustomer').value):null,discount:Number(document.getElementById('saleDiscount').value||0),payment_method:document.getElementById('payment').value,vat_enabled:document.getElementById('saleVat').checked,vat_rate:Number(document.getElementById('saleVatRate20').value||0),currency:'USD',items:cart.map(x=>({product_id:x.product_id,quantity:x.quantity,unit_price:x.price}))})});const customer=document.getElementById('posCustomer').selectedOptions[0]?.textContent||'Walk-in Customer';const html=`<div class="invoice-preview" id="salesPrintArea"><h1 style="margin:0">${esc2(settingsCache.company_name)}</h1><h3>OFFICIAL SALES INVOICE</h3><p>Invoice: <b>${esc2(r.invoice_no)}</b><br>Date: ${new Date().toLocaleString()}<br>Customer: <b>${esc2(customer)}</b></p><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Item</th><th>Qty</th><th>Unit</th><th>Total</th></tr>${cart.map(x=>`<tr><td>${esc2(x.name)}</td><td style="text-align:center">${x.quantity}</td><td style="text-align:right">$${x.price.toFixed(2)}</td><td style="text-align:right">$${(x.price*x.quantity).toFixed(2)}</td></tr>`).join('')}</table><hr><p>Subtotal <b style="float:right">$${Number(r.subtotal).toFixed(2)}</b></p><p>Discount <b style="float:right">$${Number(r.discount).toFixed(2)}</b></p><p>VAT <b style="float:right">$${Number(r.vat||0).toFixed(2)}</b></p><h2>Total <b style="float:right">$${Number(r.total).toFixed(2)}</b></h2><p style="text-align:right">${Math.round(Number(r.total)*Number(settingsCache.usd_lbp||89500)).toLocaleString()} LBP</p><div style="margin-top:35px;display:flex;justify-content:space-between"><span>Customer Signature: __________</span><span>Authorized Signature: __________</span></div></div>`;openModal('OFFICIAL SALES INVOICE',html,`<button class="btn primary" onclick="printSales20()">PRINT OFFICIAL INVOICE</button>`);cart=[];await refreshLiveProducts();}catch(e){alert(e.message)}}
+function printSales20(){const a=document.getElementById('salesPrintArea');if(!a)return;const w=window.open('','_blank','width=900,height=900');if(!w){alert('Allow popups for printing.');return}w.document.write('<html><head><title>Official Sales Invoice</title><style>body{font-family:Arial;padding:30px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #ddd}</style></head><body>'+a.outerHTML+'</body></html>');w.document.close();w.focus();w.print()}
+
+
+
+/* SIF Top-Up — independent manual transaction module (does not alter Repair/POS). */
+const TOPUP_PROVIDERS = {
+  telecom: ['Alfa','touch'],
+  internet: ['Ogero','IDM','Sodetel','TerraNet','Cyberia','Mobi','Wise'],
+  money: ['Whish Money','OMT'],
+  utilities: ['Electricity','Water','Generator'],
+  vouchers: ['Apple Gift Card','Google Play','PlayStation','Xbox','Steam','Netflix','Spotify']
+};
+let topupRows=[];
+async function topups(){
+  await loadSettings().catch(()=>{});
+  topupRows=await apiJSON('/api/topups').catch(e=>{console.warn(e);return [];});
+  modulePage('Top-Up Services','Lebanon telecom, internet, money services, utility bills and digital vouchers.',
+    '<button class="btn primary" onclick="openTopUpForm()">＋ New Top-Up</button>',
+    `<div class="kpis"><div class="kpi">Transactions<b id="topCount">0</b></div><div class="kpi">Completed<b id="topCompleted">0</b></div><div class="kpi">Net Profit<b id="topProfit">$0.00</b></div></div>
+     <div class="toolbar" style="margin-top:16px"><input id="topSearch" placeholder="Search provider / phone / reference" oninput="renderTopUps()"><select id="topStatus" onchange="renderTopUps()"><option value="">All statuses</option><option value="completed">Completed</option><option value="pending">Pending</option><option value="failed">Failed</option></select><button class="btn light" onclick="topups()">Refresh</button></div>
+     <div class="stock-table-wrap"><table><thead><tr><th>Transaction</th><th>Date</th><th>Provider</th><th>Phone / Account</th><th>Bundle / Value</th><th>Cost</th><th>Selling</th><th>Profit</th><th>Payment</th><th>Status</th><th>Reference</th></tr></thead><tbody id="topupTable"></tbody></table></div>
+     <p class="muted" style="margin-top:12px">Manual transaction recording. Actual electronic recharge requires an authorized provider connection; saving here does not send credit automatically.</p>`);
+  renderTopUps();
+}
+function renderTopUps(){
+ const q=(document.getElementById('topSearch')?.value||'').toLowerCase(), st=document.getElementById('topStatus')?.value||'';
+ const rows=topupRows.filter(x=>(!st||x.status===st)&&`${x.transaction_no} ${x.provider} ${x.customer_number} ${x.reference||''}`.toLowerCase().includes(q));
+ const completed=topupRows.filter(x=>x.status==='completed');
+ const profitUSD=completed.filter(x=>x.currency==='USD').reduce((a,x)=>a+Number(x.profit||0),0);
+ const profitLBP=completed.filter(x=>x.currency==='LBP').reduce((a,x)=>a+Number(x.profit||0),0);
+ document.getElementById('topCount').textContent=topupRows.length;
+ document.getElementById('topCompleted').textContent=completed.length;
+ document.getElementById('topProfit').textContent='$'+profitUSD.toFixed(2)+' / '+profitLBP.toLocaleString()+' LBP';
+ const body=document.getElementById('topupTable'); if(!body)return;
+ body.innerHTML=rows.map(x=>`<tr><td><b>${esc2(x.transaction_no)}</b></td><td>${new Date(x.created_at).toLocaleString()}</td><td>${esc2(x.provider)}</td><td>${esc2(x.customer_number)}</td><td>${esc2(x.denomination||'')}</td><td>${moneyTop(x.cost,x.currency)}</td><td>${moneyTop(x.selling_price,x.currency)}</td><td>${moneyTop(x.profit,x.currency)}</td><td>${esc2(x.payment_method)}</td><td><span class="badge ${x.status==='completed'?'paid':x.status==='pending'?'pending':'progress'}">${esc2(x.status)}</span></td><td>${esc2(x.reference||'')}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">No Top-Up transactions found.</td></tr>';
+}
+function moneyTop(v,c){return c==='LBP'?Number(v||0).toLocaleString()+' LBP':'$'+Number(v||0).toFixed(2)}
+function openTopUpForm(){
+ const typeOptions=Object.keys(TOPUP_PROVIDERS).map(k=>`<option value="${k}">${({telecom:'Mobile Recharge',internet:'Internet',money:'Money Services',utilities:'Bills & Utilities',vouchers:'Digital Vouchers'})[k]}</option>`).join('');
+ openModal('NEW TOP-UP TRANSACTION',`<div class="form-grid">
+  <div><label>Service Category</label><select id="tuType">${typeOptions}</select></div>
+  <div><label>Provider</label><select id="tuProvider"></select></div>
+  <div><label>Phone / Account / Customer No. *</label><input id="tuNumber" placeholder="e.g. 03xxxxxx / account number"></div>
+  <div><label>Bundle / Denomination</label><input id="tuValue" placeholder="e.g. $5, 10GB, bill period"></div>
+  <div><label>Cost</label><input id="tuCost" type="number" min="0" step="0.01" value="0"></div>
+  <div><label>Selling Price</label><input id="tuSell" type="number" min="0" step="0.01" value="0"></div>
+  <div><label>Currency</label><select id="tuCurrency"><option>USD</option><option>LBP</option></select></div>
+  <div><label>Payment Method</label><select id="tuPayment"><option value="cash">Cash</option><option value="card">Card</option><option value="whish">Whish</option><option value="omt">OMT</option><option value="account">Customer Account</option></select></div>
+  <div><label>Status</label><select id="tuStatus"><option value="completed">Completed</option><option value="pending">Pending</option><option value="failed">Failed</option></select></div>
+  <div><label>Provider Reference</label><input id="tuRef" placeholder="Transaction / receipt reference"></div>
+  <div style="grid-column:1/-1"><label>Notes</label><textarea id="tuNotes" rows="2" placeholder="Optional notes"></textarea></div>
+ </div><div class="card" style="margin-top:12px"><b>Estimated Profit</b><span id="tuProfit" style="float:right">$0.00</span></div>
+ <p class="muted">This records the transaction in SIF. It does not perform an automatic Alfa/touch recharge or bill payment without an approved provider integration.</p>`,
+ `<button class="btn light" onclick="globalModal?.remove()">Cancel</button><button class="btn primary" onclick="saveTopUp()">Save Transaction</button>`);
+ const syncProviders=()=>{const a=document.getElementById('tuProvider');a.innerHTML=TOPUP_PROVIDERS[tuType.value].map(x=>`<option>${x}</option>`).join('')};
+ const calc=()=>{const p=Number(tuSell.value||0)-Number(tuCost.value||0);tuProfit.textContent=moneyTop(p,tuCurrency.value)};
+ tuType.onchange=syncProviders;tuCost.oninput=calc;tuSell.oninput=calc;tuCurrency.onchange=calc;syncProviders();calc();
+}
+async function saveTopUp(){
+ const data={provider:tuProvider.value,service_type:tuType.value,customer_number:tuNumber.value.trim(),denomination:tuValue.value.trim(),cost:Number(tuCost.value||0),selling_price:Number(tuSell.value||0),currency:tuCurrency.value,payment_method:tuPayment.value,status:tuStatus.value,reference:tuRef.value.trim()||null,notes:tuNotes.value.trim()||null};
+ if(!data.customer_number)return alert('Enter the phone or account number.');
+ try{const r=await apiJSON('/api/topups',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});globalModal?.remove();alert('Top-Up transaction saved: '+r.transaction_no);await topups();}catch(e){alert('Could not save Top-Up: '+e.message)}
+}
+
+</script></body></html>
